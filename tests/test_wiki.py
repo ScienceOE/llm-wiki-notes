@@ -330,7 +330,8 @@ class TestIndexDeterminism(Fixture):
                page("entity", "entity_type: person\n").replace(
                    "title: T", "title: Alice"))
         out = subprocess.run([sys.executable, INDEX, "--root", self.root],
-                             capture_output=True, text=True)
+                             capture_output=True, text=True, encoding="utf-8",
+                             errors="replace")
         self.assertEqual(out.returncode, 0, out.stdout + out.stderr)
         mod = self.load_module()
         schema, _ = mod.load_schema(self.root)
